@@ -1,0 +1,47 @@
+name: Build macOS
+
+on:
+  # run by hand: Actions -> Build macOS -> Run workflow
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            label: ARM
+          - runner: macos-15-intel
+            label: Intel
+    runs-on: ${{ matrix.runner }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch build sources (private draft release)
+        run: |
+          ID=$(gh api "repos/$REPO/releases" --jq '.[] | select(.draft and .name=="build-source") | .assets[] | select(.name=="src.zip") | .id' | head -n1)
+          test -n "$ID" || { echo "build-source draft not found"; exit 1; }
+          gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$ID" > src.zip
+          mkdir src && unzip -q src.zip -d src
+
+      - name: Build DubVoice.app
+        working-directory: src
+        run: bash ci_build_mac.sh "${{ matrix.label }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DubVoice-macOS-${{ matrix.label }}
+          path: src/release/DubVoice-macOS-${{ matrix.label }}.zip
+          retention-days: 7
+
+      - name: Attach to release v2.0.0
+        run: gh release upload v2.0.0 "src/release/DubVoice-macOS-${{ matrix.label }}.zip" --repo "$REPO" --clobber

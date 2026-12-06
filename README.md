@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-Windows.zip"><img src="https://img.shields.io/badge/Download-Windows%20(x64)-6d5dfc?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="#download"><img src="https://img.shields.io/badge/Download-macOS%20(ARM%20%7C%20Intel)-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
   <a href="https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest"><img src="https://img.shields.io/github/v/release/Dubvoiceai/DubVoice-Studio?style=for-the-badge&color=22d3c5&label=Latest" alt="Latest release"></a>
   <a href="WEBHOOK_INTEGRATION.en.md"><img src="https://img.shields.io/badge/API-REST%20%2B%20MCP-ff7a3d?style=for-the-badge" alt="REST and MCP API"></a>
 </p>
@@ -21,6 +22,16 @@
   <a href="WORKFLOW_JSON_SPEC.md">Workflow JSON spec</a> ·
   <a href="https://www.dubvoice.ai/docs">DubVoice API docs</a>
 </p>
+
+## Download
+
+| Your computer | Download | Notes |
+|---|---|---|
+| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-Windows.zip) | Any Windows PC |
+| 🍎 **Mac with Apple chip (M1/M2/M3/M4)** | [macOS ARM](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-ARM.zip) | Macs from late 2020 onward |
+| 🍎 **Mac with Intel chip** | [macOS Intel](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-Intel.zip) | Older Macs (before 2020) |
+
+Not sure which Mac you have? Open  → **About This Mac**. "Chip: Apple M…" means ARM; "Processor: Intel…" means Intel.
 
 ![DubVoice Studio — Text to Speech](docs/screenshots/tts.png)
 
@@ -62,20 +73,29 @@ Read the full reference in the **[integration guide](WEBHOOK_INTEGRATION.en.md)*
 
 ## Install
 
-1. Download **[DubVoice-Windows.zip](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-Windows.zip)** from the latest release.
+**Windows**
+
+1. Download the Windows zip from the [table above](#download).
 2. Extract the whole folder, for example to `C:\DubVoice`. Keep `DubVoice.exe` next to its `_internal` folder.
 3. Run `DubVoice.exe`. If Windows SmartScreen appears, choose **More info → Run anyway**.
-4. Open **Settings**, paste your DubVoice API key (`sk_live_…`) from [dubvoice.ai](https://www.dubvoice.ai), and choose an output folder.
 
-Requirements: Windows 10 or 11 (64-bit) and an internet connection. Generations use the credits of your dubvoice.ai account.
+**macOS** (11 Big Sur or newer)
+
+1. Download the zip for your Mac from the [table above](#download) and open it.
+2. Drag **DubVoice.app** into **Applications**.
+3. First launch only: right-click **DubVoice.app → Open → Open**. The app is not signed with an Apple certificate, so macOS asks once. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/DubVoice.app` in Terminal and open it again.
+
+**Then, on both:** open **Settings**, paste your DubVoice API key (`sk_live_…`) from [dubvoice.ai](https://www.dubvoice.ai), and choose an output folder.
+
+You need an internet connection. Generations use the credits of your dubvoice.ai account.
 
 ## Updating
 
-Download the new zip and extract it over the old folder, or into a new folder. Settings, API keys and the character library are stored in `%APPDATA%\DubVoice`, so they carry over.
+Download the new zip and extract it over the old folder, or into a new folder. Settings, API keys and the character library are kept outside the app folder (`%APPDATA%\DubVoice` on Windows, `~/DubVoice` on macOS), so they carry over.
 
 ## Privacy
 
-- Your DubVoice API key stays on your computer, in `%APPDATA%\DubVoice\config.json`. It is sent only to `dubvoice.ai`.
+- Your DubVoice API key stays on your computer, in the app's `config.json`. It is sent only to `dubvoice.ai`.
 - The local server listens on `127.0.0.1` only and needs its own key. Requests from web pages on other origins are refused.
 
 ## Support
