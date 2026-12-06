@@ -25,11 +25,13 @@
 
 ## Download
 
-| Your computer | Download | Notes |
-|---|---|---|
-| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-Windows.zip) | Any Windows PC |
-| 🍎 **Mac with Apple chip (M1/M2/M3/M4)** | [macOS ARM](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-ARM.zip) | Macs from late 2020 onward |
-| 🍎 **Mac with Intel chip** | [macOS Intel](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-Intel.zip) | Older Macs (before 2020) |
+| Your computer | GitHub | Google Drive | Notes |
+|---|---|---|---|
+| 🪟 **Windows 10/11 (64-bit)** | [Windows](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-Windows.zip) | — | Any Windows PC |
+| 🍎 **Mac with Apple chip (M1/M2/M3/M4)** | [macOS ARM](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-ARM.zip) | [macOS ARM](https://drive.google.com/file/d/1tKGS-2R0NLhBGHrvJ9Js--dKFVxPkv3j/view?usp=sharing) | Macs from late 2020 onward |
+| 🍎 **Mac with Intel chip** | [macOS Intel](https://github.com/Dubvoiceai/DubVoice-Studio/releases/latest/download/DubVoice-macOS-Intel.zip) | [macOS Intel](https://drive.google.com/file/d/1kUj7pc2la60-8e1VFkUbqNgd65CaOxug/view?usp=sharing) | Older Macs (before 2020) |
+
+GitHub and Google Drive have the same files.
 
 Not sure which Mac you have? Open  → **About This Mac**. "Chip: Apple M…" means ARM; "Processor: Intel…" means Intel.
 
